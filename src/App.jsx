@@ -1,35 +1,74 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useEffect, useState } from "react";
+import BookForm from "./components/BookForm";
+import bookService from "./services/books";
+import Books from "./components/Books";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [books, setBooks] = useState([]);
+  //getting data
+  useEffect(() => {
+    bookService.getAll().then((initialBooks) => setBooks(initialBooks));
+  }, []);
+  //creating a new book
+  const addBook = (newTitle, newAuthor, newGenre, newYear, newStatus) => {
+    //check if book exists
+    const bookExists = books.find((b) => b.title === newTitle);
 
+    //actions if book exists
+    if (bookExists) {
+      if (bookExists.status === newStatus) {
+        alert(`${newTitle} is alraedy in the book list with the same status`);
+        return;
+      }
+      if (
+        window.confirm(
+          `Are you sure you want to change the status of ${newTitle}`,
+        )
+      ) {
+        const changedBook = {
+          ...bookExists,
+          status: newStatus,
+        };
+
+        bookService.update(bookExists.id, changedBook).then((returnedBook) => {
+          setBooks(
+            books.map((b) => (b.id !== bookExists.id ? b : returnedBook)),
+          );
+        });
+      }
+      return;
+    }
+
+    const bookObject = {
+      title: newTitle,
+      author: newAuthor,
+      genre: newGenre,
+      year: newYear,
+      status: newStatus,
+    };
+    bookService.create(bookObject).then((returnedBook) => {
+      setBooks(books.concat(returnedBook));
+    });
+  };
+
+  const deleteBook = (id) => {
+    const book = books.find((b) => b.id === id);
+
+    if (window.confirm(`Are you sure you want to delete ${book.title}`)) {
+      bookService.remove(id).then(() => {
+        setBooks(books.filter((b) => b.id !== id));
+      });
+    }
+  };
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div>
+      <h1>PERSONAL BOOK COLLECTION MANAGER</h1>
+      <h2>Add book:</h2>
+      <BookForm addBook={addBook} />
+      <h2>Books:</h2>
+      <Books books={books} deleteBook={deleteBook} />
+    </div>
+  );
+};
 
-export default App
+export default App;
