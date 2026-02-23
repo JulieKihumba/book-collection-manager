@@ -1,0 +1,68 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "status": "read",
+      "genre": "Self-Development",
+      "year": 2018
+    },
+    {
+      "id": 2,
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "status": "unread",
+      "genre": "Productivity",
+      "year": 2016
+    },
+    {
+      "id": 3,
+      "title": "The Pragmatic Programmer",
+      "author": "Andrew Hunt & David Thomas",
+      "status": "read",
+      "genre": "Programming",
+      "year": 1999
+    },
+    {
+      "id": 4,
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "status": "unread",
+      "genre": "Programming",
+      "year": 2008
+    },
+    {
+      "id": 5,
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "status": "read",
+      "genre": "Psychology",
+      "year": 2011
+    },
+    {
+      "id": 6,
+      "title": "You Don't Know JS Yet",
+      "author": "Kyle Simpson",
+      "status": "unread",
+      "genre": "Programming",
+      "year": 2020
+    },
+    {
+      "id": 7,
+      "title": "The Lean Startup",
+      "author": "Eric Ries",
+      "status": "read",
+      "genre": "Business",
+      "year": 2011
+    },
+    {
+      "id": 8,
+      "title": "Eloquent JavaScript",
+      "author": "Marijn Haverbeke",
+      "status": "unread",
+      "genre": "Programming",
+      "year": 2018
+    }
+  ]
+}
